@@ -1,0 +1,43 @@
+<odoo>
+    <record id="cash_day_rule_user_own" model="ir.rule">
+        <field name="name">Cash Day: own records</field>
+        <field name="model_id" ref="model_cash_day"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="cash_line_rule_user_own" model="ir.rule">
+        <field name="name">Cash Line: own records</field>
+        <field name="model_id" ref="model_cash_line"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('day_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="cash_discompte_rule_user_own" model="ir.rule">
+        <field name="name">Cash Discompte: own records</field>
+        <field name="model_id" ref="model_cash_discompte"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('day_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="cash_day_rule_admin_all" model="ir.rule">
+        <field name="name">Cash Day: admin all</field>
+        <field name="model_id" ref="model_cash_day"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="cash_line_rule_admin_all" model="ir.rule">
+        <field name="name">Cash Line: admin all</field>
+        <field name="model_id" ref="model_cash_line"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="cash_discompte_rule_admin_all" model="ir.rule">
+        <field name="name">Cash Discompte: admin all</field>
+        <field name="model_id" ref="model_cash_discompte"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

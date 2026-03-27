@@ -1,0 +1,97 @@
+<odoo>
+
+    <record id="view_cash_day_form" model="ir.ui.view">
+        <field name="name">cash.day.form</field>
+        <field name="model">cash.day</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary"
+                            modifiers="{'invisible': [['state','=','confirmed']]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            groups="base.group_system"
+                            modifiers="{'invisible': [['state','=','draft']]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+
+                    <group style="font-size: 16px; font-weight: 600;">
+                        <field name="date" required="1"/>
+                        <field name="branch_id" groups="base.group_system" required="0"/>
+                        <field name="branch_id" groups="base.group_user,!base.group_system" readonly="1" required="0"/>
+                        <field name="user_id" groups="base.group_system"/>
+                        <field name="shift" readonly="1"/>
+                        <field name="solde_initial" readonly="1"/>
+                        <field name="total_operations" readonly="1"/>
+                        <field name="total_discompte" readonly="1"/>
+                        <field name="difference"
+                               readonly="1"
+                               decoration-danger="difference &lt; 0"
+                               decoration-success="difference &gt; 0"/>
+                    </group>
+
+                    <div style="border-top: 3px solid #875A7B; margin: 12px 0 16px 0;"/>
+
+                    <notebook>
+
+                        <page string="Opérations">
+                            <field name="line_ids" modifiers="{'readonly': [['state','=','confirmed']]}">
+                                <tree editable="bottom">
+                                    <field name="cash_in"/>
+                                    <field name="cash_out"/>
+                                    <field name="fawatir"/>
+                                    <field name="compte_in"/>
+                                    <field name="compte_out"/>
+                                    <field name="recharge"/>
+                                    <field name="autre_plus"/>
+                                    <field name="autre_minus"/>
+                                    <field name="observation"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Discompte">
+                            <field name="discompte_ids" modifiers="{'readonly': [['state','=','confirmed']]}">
+                                <tree editable="bottom">
+                                    <field name="billet"/>
+                                    <field name="nombre"/>
+                                    <field name="montant" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cash_day_tree" model="ir.ui.view">
+        <field name="name">cash.day.tree</field>
+        <field name="model">cash.day</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="branch_id" groups="base.group_system" required="0"/>
+                <field name="branch_id" groups="base.group_user,!base.group_system" required="0"/>
+                <field name="user_id" groups="base.group_system"/>
+                <field name="state"/>
+                <field name="difference"
+                       decoration-danger="difference &lt; 0"
+                       decoration-success="difference &gt; 0"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_cash_day" model="ir.actions.act_window">
+        <field name="name">Cash Plus</field>
+        <field name="res_model">cash.day</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_cash_root" name="Cash Plus"/>
+    <menuitem id="menu_cash_day" name="Journal" parent="menu_cash_root" action="action_cash_day"/>
+
+</odoo>

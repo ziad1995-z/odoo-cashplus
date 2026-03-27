@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cash_user,cash user,model_cash_day,base.group_user,1,1,1,0
+access_cash_admin,cash admin,model_cash_day,base.group_system,1,1,1,1
+access_cash_line,cash.line,model_cash_line,base.group_user,1,1,1,0
+access_cash_discompte,cash.discompte,model_cash_discompte,base.group_user,1,1,1,0
+access_cash_branch_admin,cash.branch admin,model_cash_branch,base.group_system,1,1,1,1
+access_cash_branch_user_read,cash.branch user read,model_cash_branch,base.group_user,1,0,0,0
